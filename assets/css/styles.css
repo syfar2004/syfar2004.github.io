@@ -1,0 +1,112 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+}
+
+.intro {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.room {
+    position: relative;
+    width: min(100vw, 140.625vh);
+    aspect-ratio: 1440 / 1024;
+    flex-shrink: 0;
+    background-image: url("../images/Programmer’s room.png");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    perspective: 1000px;
+}
+
+.owner {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 30%;
+    height: 50%;
+    transform: translate(-50%, -50%);
+    transition: transform 1s ease;
+    transform-style: preserve-3d;
+}
+
+.owner:hover .Chair_rear {
+    opacity: 0;
+}
+
+.owner:hover .Chair_side {
+    opacity: 1;
+}
+
+.owner:hover .Programmer_seatedback {
+    opacity: 0;
+}
+
+.owner:hover .Programmer_seatedside {
+    opacity: 1;
+}
+
+.Programmer_seatedback,
+.Programmer_seatedside {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    transition: opacity 0.4s ease;
+}
+
+.Chair_rear,
+.Chair_side {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    transition: opacity 0.4s ease;
+}
+
+.Programmer_seatedside,
+.Chair_side {
+    opacity: 0;
+}
+
+.Chair_rear,.Programmer_seatedback {
+    opacity: 1;
+}
+
+/* .owner {
+    position: absolute;
+    left: 50%;
+    top: 60%;
+    transform: translate(-50%, -50%);
+    transition: transform 1s ease;
+}
+
+.owner:hover {
+    transform:translate(-50%, -50%) rotateY(90deg);
+}
+
+.Programmer_seatedback {
+    position: absolute;
+    left: 52%;
+    top: 40%;
+    width: 15%;
+}
+
+.Chair_rear {
+    position: absolute;
+    left: 52%;
+    top: 60%;
+    width: 15%;
+}
+
+.Chair_rear,.Programmer_seatedback {
+    scale: 130%;
+} */
