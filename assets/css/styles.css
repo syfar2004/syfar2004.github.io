@@ -12,16 +12,26 @@ img {
   display: block;
 }
 
+@media (prefers-reduced-motion: reduce) {
+    .Programmer_seatedback,
+    .Programmer_seatedside,
+    .Chair_rear,
+    .Chair_side {
+        transition: none;
+    }
+}
+
 .intro {
+    display: block;
     width: 100%;
     min-height: 10vh;
-    display: flex;
     justify-content: center;
     align-items: center;
     overflow: hidden;
 }
 
 .room {
+    position: relative;
     background-image:url("../images/Programmer’s room.png");
     background-size: cover;
     background-position: center;
@@ -35,7 +45,7 @@ img {
     left: 52%;
     top: 37%;
     scale: 1.7;
-    transition: opacity 0.5s ease 0s;
+    transition: opacity 0.8s ease-in-out;
 }
 
 .Programmer_seatedback {
@@ -46,10 +56,23 @@ img {
     opacity: 0;
 }
 
+.introduction {
+    position: absolute;
+    top: 0%;
+    left: 0%;
+    transition: opacity 0.8s ease-in-out;
+    transform: translateY(29px);
+    opacity: 0;
+}
+
 .owner.turned .Programmer_seatedback {
     opacity: 0;
 }
 
 .owner.turned .Programmer_seatedside {
+    opacity: 1;
+}
+
+.room.turned .introduction {
     opacity: 1;
 }
